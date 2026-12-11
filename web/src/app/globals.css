@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0b0f1a;
+  color: #e7ecf5;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Reusable bits */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none;
+}
+.btn-primary {
+  @apply btn bg-gradient-to-r from-brand to-brand2 text-white shadow-lg shadow-brand/20;
+}
+.btn-ghost {
+  @apply btn border border-edge bg-card text-ink hover:border-brand/60;
+}
+.card {
+  @apply rounded-2xl border border-edge bg-card p-5;
+}
+.input {
+  @apply w-full rounded-xl border border-edge bg-bg px-4 py-3 text-ink outline-none placeholder:text-muted focus:border-brand;
+}
+.label {
+  @apply mb-1.5 block text-sm font-medium text-muted;
+}
+.chip {
+  @apply cursor-pointer select-none rounded-full border border-edge px-3.5 py-1.5 text-sm text-muted hover:border-brand/60;
+}
+.chip-on {
+  @apply border-brand bg-brand/15 text-ink;
+}
