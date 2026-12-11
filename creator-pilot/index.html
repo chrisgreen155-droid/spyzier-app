@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Creator pilot</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">A workspace for new and returning creators</p>
+      <h1>Find your voice. Make something real.</h1>
+      <p>Plan your next video, learn from your own numbers, and explore a respectful collaboration. Growth is never guaranteed.</p>
+      <nav aria-label="Page sections">
+        <a href="#start">Start here</a>
+        <a href="#coach">Creator coach</a>
+        <a href="#metrics">Your numbers</a>
+        <a href="#debate">Debate planner</a>
+        <a href="#platforms">Platform guides</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="start">
+      <h2>Start here</h2>
+      <div class="notice">
+        <strong>Private planning prototype—not an account or public service.</strong>
+        <p>This page does not collect verification videos, create accounts, publish, provide moderation, or verify consent. Do not submit a video or sensitive information here. Before a real pilot, adult onboarding must require private video review or an accessible human-review alternative, with a disclosed retention and deletion policy. A video does not prove identity.</p>
+        <p>Entries stay in this page until you close or refresh it. Copy anything you want to keep. Your browser may retain form entries.</p>
+      </div>
+      <p>Choose your pace and style. You do not need to be loud or experienced to have something worth sharing.</p>
+    </section>
+
+    <section id="coach">
+      <h2>Your creator coach</h2>
+      <p>Start with something you know. Edit every suggestion to sound like you and add your own experience.</p>
+      <form id="coach-form">
+        <label for="topic">What do you know or want to talk about?</label>
+        <input id="topic" required maxlength="120" placeholder="For example, growing tomatoes">
+        <label for="audience">Who do you want to help or entertain?</label>
+        <input id="audience" required maxlength="120" placeholder="For example, first-time gardeners">
+        <label for="style">How would you like to present?</label>
+        <select id="style">
+          <option value="talk">Talk to the camera</option>
+          <option value="demonstrate">Show how to do something</option>
+          <option value="interview">Interview someone</option>
+          <option value="avatar">Use an avatar with permission</option>
+        </select>
+        <button type="submit">Create a starting script</button>
+      </form>
+      <div id="coach-result" hidden>
+        <label for="script">Your editable script</label>
+        <textarea id="script" rows="9"></textarea>
+        <p>Practice in short takes. Add captions in your video editor, review their accuracy, and only use an avatar or voice with the person's permission.</p>
+      </div>
+    </section>
+
+    <section id="metrics">
+      <h2>Learn from your numbers</h2>
+      <p>Compare the same metric and format with your own previous posts. Platform definitions differ; one result is not proof of what caused a change.</p>
+      <form id="metrics-form">
+        <label for="platform">Platform</label>
+        <select id="platform">
+          <option>TikTok</option><option>YouTube</option><option>Facebook</option><option>Snapchat</option>
+        </select>
+        <label for="metric">Metric</label>
+        <select id="metric">
+          <option value="views">Views</option>
+          <option value="reach">Reach or unique viewers</option>
+          <option value="watch">Average watch time (seconds)</option>
+          <option value="retention">Retention (%)</option>
+          <option value="shares">Shares</option>
+          <option value="comments">Meaningful comments</option>
+          <option value="clicks">Link clicks</option>
+          <option value="inquiries">Inquiries</option>
+        </select>
+        <label for="period">Measurement period</label>
+        <input id="period" required maxlength="80" placeholder="For example, first 7 days after posting">
+        <label for="current">Current result</label>
+        <input id="current" type="number" min="0" step="any" required>
+        <label for="baseline">Your previous comparable result</label>
+        <input id="baseline" type="number" min="0" step="any" required>
+        <label for="sample">Number of comparable posts in the baseline</label>
+        <input id="sample" type="number" min="1" step="1" required>
+        <button type="submit">Review my numbers</button>
+      </form>
+      <div id="metrics-result" class="result" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="debate">
+      <h2>Plan a connected debate</h2>
+      <p>Choose sports or entertainment, invite a collaborator, and share your ideas with each other. Each person must independently agree before anything is published.</p>
+      <form id="debate-form">
+        <label for="category">Category</label>
+        <select id="category"><option>Sports</option><option>Entertainment</option></select>
+        <label for="question">Your debate question</label>
+        <input id="question" required maxlength="160" placeholder="For example, what makes a great team captain?">
+        <label for="criterion">What should viewers consider when voting?</label>
+        <input id="criterion" required maxlength="120" placeholder="For example, whose reasoning was clearest?">
+        <button type="submit">Create an invitation draft</button>
+      </form>
+      <div id="debate-result" hidden>
+        <label for="invitation">Editable invitation</label>
+        <textarea id="invitation" rows="9"></textarea>
+        <p>This is a draft only. It does not establish consent, create a public page, collect votes, or provide moderation. Use only material you have permission to share.</p>
+      </div>
+    </section>
+
+    <section id="platforms">
+      <h2>Learn about each platform</h2>
+      <p>Rules, availability, and payouts change. Check the official guidance for your country and account; there is no guaranteed path to followers or income.</p>
+      <ul>
+        <li><a href="https://www.tiktok.com/creator-academy/article/creator-rewards-program">TikTok Creator Rewards</a></li>
+        <li><a href="https://support.google.com/youtube/answer/12843009">YouTube monetization changes</a> and <a href="https://support.google.com/youtube/answer/12942217">analytics</a></li>
+        <li><a href="https://about.fb.com/news/2026/03/rewarding-original-creators-on-facebook/">Facebook original content</a> and <a href="https://about.fb.com/news/2026/03/creator-fast-track-grow-your-audience-earn-money-on-facebook/">monetization</a></li>
+        <li><a href="https://help.snapchat.com/hc/en-us/articles/8961653169940-How-We-Rank-Content-on-Spotlight">Snapchat recommendations</a> and <a href="https://help.snapchat.com/hc/en-us/articles/14669003687444-About-Snapchat-s-Monetization-Program">monetization</a></li>
+      </ul>
+      <p>Do not buy followers, trade engagement, or use bots. Consider income from your own services, products, memberships, and disclosed partnerships as well as eligible platform programs.</p>
+    </section>
+  </main>
+  <footer class="wrap"><p>Made for real people, not artificial engagement.</p></footer>
+</body>
+</html>

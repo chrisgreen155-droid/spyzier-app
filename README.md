@@ -1,5 +1,11 @@
 # SPYZIER
 
+## Creator planning prototype
+
+The separate `creator-pilot/` directory contains a local, browser-based prototype for creator coaching, manually entered metrics, and debate invitations. It does not alter the Android monitoring app. Run `cd creator-pilot && python3 -m http.server 8000`, then open `http://localhost:8000`. Run its built-in unit tests with `cd creator-pilot && npm test`.
+
+This is not a public pilot: it has no accounts, video verification, publishing, shared debate pages, votes, or moderation. It does not collect verification videos. Do not enter sensitive information. Actual onboarding requires a reviewed video or accessible human-review alternative and a disclosed retention/deletion policy; public collaborations also require independent creator consent, abuse controls, and moderation before release.
+
 ## **ABOUT THIS APP**
 
 Introducing,  **_SPYZIER_**  a fast, intuitive and one of the compatible Android monitoring software programs that’s personified to meet all the digital safety challenges of your child . It lets you retrieve extensive details relating to the monitored device without blowing your cover. And it doesn’t even require you to **ROOT**  the device. The app can be used to track location, contacts, call logs, text messages, and much more. 
