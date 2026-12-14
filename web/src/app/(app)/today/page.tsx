@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { BEST_TIMES } from "@/lib/config";
 import TodayChecklist from "@/components/TodayChecklist";
+import MilestoneCard from "@/components/MilestoneCard";
 
 // Simple, honest "recommended topic" for v1: rotate a prompt built from the
 // user's niche. Part 2 replaces this with the live Hot Topics board.
@@ -45,7 +46,7 @@ export default async function TodayPage() {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("interests, platform")
+    .select("interests, platform, follower_count, subscriber_count")
     .eq("id", user!.id)
     .single();
 
@@ -68,6 +69,8 @@ export default async function TodayPage() {
   const streak = computeStreak((postedDays || []).map((r) => r.day as string));
   const interests = profile?.interests || "your niche";
   const platform = profile?.platform || "TikTok";
+  const followers = profile?.follower_count ?? 0;
+  const subscribers = profile?.subscriber_count ?? 0;
   const topic = recommendedTopic(interests);
 
   return (
@@ -89,6 +92,9 @@ export default async function TodayPage() {
           Aim for 3–5 posts a week.
         </div>
       </div>
+
+      {/* distance to getting paid — the hero */}
+      <MilestoneCard platform={platform} followers={followers} subscribers={subscribers} />
 
       {/* recommended topic */}
       <div className="card">

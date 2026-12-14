@@ -9,6 +9,8 @@ export type Profile = {
   sells: string | null;
   tone: string | null;
   voice_sample: string | null;
+  follower_count: number | null; // for the "distance to getting paid" dashboard
+  subscriber_count: number | null; // YouTube uses subscribers for its thresholds
   plan: "free" | "pro";
   created_at: string;
 };

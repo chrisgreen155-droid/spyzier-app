@@ -14,6 +14,8 @@ create table if not exists profiles (
   sells       text,
   tone        text,            -- added: kills generic voice
   voice_sample text,           -- added: user's own past caption to match their voice
+  follower_count    integer default 0,  -- added: "distance to getting paid" dashboard
+  subscriber_count  integer default 0,  -- added: YouTube thresholds use subscribers
   plan        text default 'free',   -- 'free' | 'pro' (Stripe webhook updates this)
   created_at  timestamptz default now()
 );
@@ -21,6 +23,8 @@ create table if not exists profiles (
 -- If the table already existed from the original spec, add the new columns:
 alter table profiles add column if not exists tone text;
 alter table profiles add column if not exists voice_sample text;
+alter table profiles add column if not exists follower_count integer default 0;
+alter table profiles add column if not exists subscriber_count integer default 0;
 alter table profiles add column if not exists plan text default 'free';
 
 -- ---- scripts ----  (every generated script, owned by the user)
