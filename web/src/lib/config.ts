@@ -53,6 +53,64 @@ export const GOALS = [
   { id: "sell", label: "Sell a product" },
 ] as const;
 
+// ---------------------------------------------------------------------------
+// MONETIZATION — the "distance to getting paid" hero. Real platform payout
+// thresholds. THESE MOVE: always remind the user to verify at apply time.
+// Sources: YouTube/TikTok/Instagram creator docs (as of Dec 2026).
+// ---------------------------------------------------------------------------
+export type Milestone = { label: string; metric: "followers" | "subscribers"; target: number; note?: string };
+
+export const MONETIZATION: Record<string, Milestone[]> = {
+  TikTok: [
+    { label: "LIVE gifts", metric: "followers", target: 1000 },
+    { label: "Shop affiliate", metric: "followers", target: 5000 },
+    {
+      label: "Creator Rewards",
+      metric: "followers",
+      target: 10000,
+      note: "also needs 100k views in 30 days and videos over 1 min",
+    },
+  ],
+  "YouTube Shorts": [
+    {
+      label: "Fan funding (early access)",
+      metric: "subscribers",
+      target: 500,
+      note: "plus 3,000 watch hours OR 3M Shorts views in 90 days",
+    },
+    {
+      label: "Partner Program",
+      metric: "subscribers",
+      target: 1000,
+      note: "plus 4,000 watch hours OR 10M Shorts views",
+    },
+  ],
+  "Instagram Reels": [
+    { label: "Gifts / tips", metric: "followers", target: 500 },
+    { label: "Creator Marketplace + affiliate", metric: "followers", target: 1000 },
+    { label: "Badges / live", metric: "followers", target: 10000 },
+  ],
+};
+
+// Rung 0 works at ZERO followers: content -> comment -> DM -> offer.
+export const ZERO_FOLLOWER_PATH =
+  "Lead/Sell mode: content → comment → DM → offer. Most people make their first money here, before any creator fund.";
+
+// Pure helper for the dashboard: the next unlock and how far away it is.
+export function nextMilestone(
+  platform: string,
+  followers: number,
+  subscribers = 0
+): { milestone: Milestone; current: number; remaining: number } | null {
+  const list = MONETIZATION[platform];
+  if (!list) return null;
+  for (const m of list) {
+    const current = m.metric === "subscribers" ? subscribers : followers;
+    if (current < m.target) return { milestone: m, current, remaining: m.target - current };
+  }
+  return null;
+}
+
 // Best-time-to-post starting points. HONEST DEFAULT: these are generic starting
 // points, not guarantees. Once a user connects analytics, replace per user.
 export const BEST_TIMES: Record<string, string> = {
