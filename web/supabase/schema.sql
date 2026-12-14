@@ -31,14 +31,20 @@ create table if not exists scripts (
   format      text,
   platform    text,
   hook        text,
+  hooks       text[],          -- added: 3-5 alternative hooks to test
   body        text,
   comment_trigger text,
+  lead_cta    text,            -- added: comment/DM lead-capture line
   title       text,
   hashtags    text[],
   notes       text,
   created_at  timestamptz default now()
 );
 create index if not exists scripts_user_idx on scripts (user_id, created_at desc);
+
+-- If the scripts table already existed, add the new columns:
+alter table scripts add column if not exists hooks text[];
+alter table scripts add column if not exists lead_cta text;
 
 -- ---- topics ----  (Part 2: Hot Topics board; filled by the cron job)
 create table if not exists topics (

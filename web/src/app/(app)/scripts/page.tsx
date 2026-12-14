@@ -39,8 +39,10 @@ export default async function ScriptsPage() {
             <ScriptCard
               s={{
                 hook: s.hook,
+                hooks: s.hooks || [],
                 body: s.body,
                 comment_trigger: s.comment_trigger,
+                lead_cta: s.lead_cta || "",
                 title: s.title,
                 hashtags: s.hashtags || [],
                 notes: s.notes || "",

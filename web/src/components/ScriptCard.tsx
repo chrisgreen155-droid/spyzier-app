@@ -20,17 +20,48 @@ function CopyBtn({ text, label = "Copy" }: { text: string; label?: string }) {
 }
 
 export default function ScriptCard({ s }: { s: GeneratedScript & { title: string } }) {
-  const full = `HOOK: ${s.hook}\n\n${s.body}\n\n${s.comment_trigger}\n\n${s.title}\n${s.hashtags
-    .map((h) => (h.startsWith("#") ? h : "#" + h))
-    .join(" ")}`;
+  // Multi-hook: test which opener holds. Fall back to the single hook for old rows.
+  const hooks = (s.hooks && s.hooks.length ? s.hooks : [s.hook]).filter(Boolean);
+  const [sel, setSel] = useState(0);
+  const primaryHook = hooks[sel] ?? s.hook ?? "";
+
+  const full = `HOOK: ${primaryHook}\n\n${s.body}\n\n${s.comment_trigger}${
+    s.lead_cta ? "\n\n" + s.lead_cta : ""
+  }\n\n${s.title}\n${s.hashtags.map((h) => (h.startsWith("#") ? h : "#" + h)).join(" ")}`;
 
   return (
     <div className="card space-y-4">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold uppercase tracking-wide text-brand">Hook</span>
-        <CopyBtn text={s.hook} />
+        <span className="text-xs font-semibold uppercase tracking-wide text-brand">
+          {hooks.length > 1 ? `Hooks — tap one to test (${hooks.length})` : "Hook"}
+        </span>
+        <CopyBtn text={primaryHook} />
       </div>
-      <p className="text-lg font-bold leading-snug">{s.hook}</p>
+
+      {hooks.length > 1 ? (
+        <div className="space-y-2">
+          {hooks.map((h, i) => (
+            <button
+              key={i}
+              onClick={() => setSel(i)}
+              className={`block w-full rounded-xl border p-3 text-left leading-snug transition ${
+                i === sel
+                  ? "border-brand bg-brand/10 text-ink font-bold"
+                  : "border-edge text-ink/80 hover:border-brand/50"
+              }`}
+            >
+              <span className="mr-2 text-xs text-muted">{i + 1}</span>
+              {h}
+            </button>
+          ))}
+          <p className="text-xs text-muted">
+            Try the one you like first. If it flops, post the same video with hook #2 — testing hooks
+            is the fastest way to learn what your audience stops for.
+          </p>
+        </div>
+      ) : (
+        <p className="text-lg font-bold leading-snug">{primaryHook}</p>
+      )}
 
       <div className="flex items-center justify-between border-t border-edge pt-3">
         <span className="text-xs font-semibold uppercase tracking-wide text-muted">Body</span>
@@ -47,6 +78,18 @@ export default function ScriptCard({ s }: { s: GeneratedScript & { title: string
         </div>
         <p className="mt-1 text-sm">{s.comment_trigger}</p>
       </div>
+
+      {s.lead_cta ? (
+        <div className="rounded-xl border border-brand/30 bg-brand/5 p-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wide text-brand">
+              Lead capture (turn views into DMs)
+            </span>
+            <CopyBtn text={s.lead_cta} />
+          </div>
+          <p className="mt-1 text-sm">{s.lead_cta}</p>
+        </div>
+      ) : null}
 
       <div>
         <span className="text-xs font-semibold uppercase tracking-wide text-muted">Title</span>

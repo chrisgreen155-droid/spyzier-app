@@ -20,8 +20,10 @@ export type Script = {
   format: string;
   platform: string;
   hook: string;
+  hooks?: string[] | null; // 3-5 alternative opening hooks to test
   body: string;
   comment_trigger: string;
+  lead_cta?: string | null; // comment/DM lead-capture line (sell/list goals)
   title: string;
   hashtags: string[];
   notes: string | null; // fact-check reminder / disclosure note
@@ -30,9 +32,11 @@ export type Script = {
 
 // The structured object the /api/script route returns and stores.
 export type GeneratedScript = {
-  hook: string;
+  hook: string; // primary hook = hooks[0]; kept for backward compatibility
+  hooks: string[]; // 3-5 distinct hooks the creator can test
   body: string;
   comment_trigger: string;
+  lead_cta: string; // single verbal CTA -> comment/DM lead capture ("" if N/A)
   title: string;
   hashtags: string[];
   notes: string;
