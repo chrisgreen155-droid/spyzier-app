@@ -18,6 +18,9 @@ export default function Onboarding() {
   const [sells, setSells] = useState("");
   const [tone, setTone] = useState<string>(TONES[0]);
   const [voice, setVoice] = useState("");
+  const [count, setCount] = useState("");
+
+  const isYouTube = platform === "YouTube Shorts";
 
   async function save() {
     setBusy(true);
@@ -29,6 +32,8 @@ export default function Onboarding() {
       router.push("/login");
       return;
     }
+    const parsed = parseInt(count, 10);
+    const current = Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
     const { error } = await supabase.from("profiles").upsert({
       id: user.id,
       interests,
@@ -38,6 +43,8 @@ export default function Onboarding() {
       sells: goal === "sell" ? sells : null,
       tone,
       voice_sample: voice || null,
+      follower_count: isYouTube ? 0 : current,
+      subscriber_count: isYouTube ? current : 0,
     });
     if (error) {
       setErr(error.message);
@@ -86,6 +93,25 @@ export default function Onboarding() {
               </button>
             ))}
           </div>
+        </div>
+
+        <div className="card">
+          <label className="label">
+            How many {isYouTube ? "subscribers" : "followers"} do you have right now?
+          </label>
+          <input
+            className="input"
+            type="number"
+            min={0}
+            inputMode="numeric"
+            placeholder="0 is totally fine — that's the whole point"
+            value={count}
+            onChange={(e) => setCount(e.target.value)}
+          />
+          <p className="mt-2 text-xs text-muted">
+            This powers your &ldquo;distance to getting paid&rdquo; tracker. Zero is welcome — we
+            start from nothing.
+          </p>
         </div>
 
         <div className="card">
