@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   }
 
   // --- input ---
-  let body: { topic?: string; format?: string; platform?: string };
+  let body: { topic?: string; format?: string; platform?: string; reference?: string };
   try {
     body = await req.json();
   } catch {
@@ -26,6 +26,7 @@ export async function POST(req: Request) {
   }
   const topic = (body.topic || "").trim();
   const format = (body.format || "hot take").trim();
+  const reference = (body.reference || "").trim();
   if (!topic) {
     return NextResponse.json({ error: "Please enter a topic." }, { status: 400 });
   }
@@ -69,7 +70,12 @@ export async function POST(req: Request) {
   // --- generate (fail gracefully if the model/API is down) ---
   let script;
   try {
-    script = await generateScript(profile as Profile, { topic, format, platform: body.platform });
+    script = await generateScript(profile as Profile, {
+      topic,
+      format,
+      platform: body.platform,
+      reference,
+    });
   } catch (err) {
     console.error("script generation failed:", err);
     return NextResponse.json(

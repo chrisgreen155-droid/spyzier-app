@@ -45,6 +45,7 @@ function buildUserPrompt(input: {
   goal: string;
   sells?: string | null;
   voiceSample?: string | null;
+  reference?: string | null;
 }): string {
   const lines = [
     `Topic: ${input.topic}`,
@@ -58,6 +59,10 @@ function buildUserPrompt(input: {
   ];
   if ((input.format === "product" || input.goal === "sell") && input.sells)
     lines.push(`Product being sold: ${input.sells}`);
+  if (input.reference)
+    lines.push(
+      `\nThe creator is REACTING to this take (their own summary of someone else's point). Reference it fairly: attribute it generally ("a take going around", "some people say"), do NOT quote exact words you were not given, STEEL-MAN their strongest point, then deliver the creator's own clear counter-take with reasons, and end with a crowd prompt. Do not encourage ripping or re-uploading the other person's video.\n"""${input.reference.slice(0, 800)}"""`
+    );
   if (input.voiceSample)
     lines.push(
       `\nMatch THIS creator's voice (sample of their past posts). Mirror the rhythm and personality, do not copy it:\n"""${input.voiceSample.slice(0, 1200)}"""`
@@ -98,7 +103,7 @@ function parseScript(text: string): GeneratedScript {
 
 export async function generateScript(
   profile: Profile,
-  input: { topic: string; format: string; platform?: string }
+  input: { topic: string; format: string; platform?: string; reference?: string }
 ): Promise<GeneratedScript> {
   const platform = input.platform || profile.platform || "TikTok";
 
@@ -119,6 +124,7 @@ export async function generateScript(
           goal: profile.goal || "",
           sells: profile.sells,
           voiceSample: profile.voice_sample,
+          reference: input.reference,
         }),
       },
     ],

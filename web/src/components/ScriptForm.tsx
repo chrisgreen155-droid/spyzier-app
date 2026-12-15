@@ -18,6 +18,8 @@ export default function ScriptForm({
   const [topic, setTopic] = useState(prefillTopic);
   const [format, setFormat] = useState(prefillFormat);
   const [platform, setPlatform] = useState(defaultPlatform || PLATFORMS[0]);
+  const [reference, setReference] = useState("");
+  const isDebate = format === "debate" || format === "hot take";
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [upgrade, setUpgrade] = useState(false);
@@ -31,7 +33,7 @@ export default function ScriptForm({
       const res = await fetch("/api/script", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ topic, format, platform }),
+        body: JSON.stringify({ topic, format, platform, reference: isDebate ? reference : "" }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -75,6 +77,23 @@ export default function ScriptForm({
             ))}
           </div>
         </div>
+
+        {isDebate && (
+          <div>
+            <label className="label">The take you&apos;re reacting to (optional)</label>
+            <textarea
+              className="input min-h-[80px]"
+              placeholder="Describe or paste the take you disagree with — e.g. 'a video saying cardio is useless for fat loss.'"
+              value={reference}
+              onChange={(e) => setReference(e.target.value)}
+            />
+            <p className="mt-2 text-xs text-muted">
+              We write <em>your</em> counter-take and steel-man their side first. To post it, use the
+              platform&apos;s own Stitch / Duet / Remix (it credits them and respects their settings)
+              or a short clip with your commentary — never re-upload someone&apos;s whole video.
+            </p>
+          </div>
+        )}
 
         <div>
           <label className="label">Platform</label>
