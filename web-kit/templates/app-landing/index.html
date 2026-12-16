@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{TITLE_HTML}}</title>
+<meta name="description" content="{{TAGLINE_HTML}}" />
+<meta name="theme-color" content="#0e1116" />
+<meta property="og:title" content="{{TITLE_HTML}}" />
+<meta property="og:description" content="{{TAGLINE_HTML}}" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/icon.svg" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="brand__mark">●</span> {{TITLE_HTML}}</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav__cta">
+    <button class="btn btn--ghost" id="install-btn" hidden>Install app</button>
+    <a class="btn btn--brand" href="#get">Get the app</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="hero">
+  <div class="hero__inner">
+    <p class="eyebrow">Now available</p>
+    <h1 class="hero__title">{{TITLE_HTML}}</h1>
+    <p class="hero__tagline">{{TAGLINE_HTML}}</p>
+    <div id="get" class="stores">
+      <a class="store" href="#" aria-label="Download on the App Store">
+        <span class="store__icon"></span>
+        <span class="store__text"><small>Download on the</small><strong>App Store</strong></span>
+      </a>
+      <a class="store" href="#" aria-label="Get it on Google Play">
+        <span class="store__icon"></span>
+        <span class="store__text"><small>Get it on</small><strong>Google Play</strong></span>
+      </a>
+      <button class="store store--pwa" id="install-store" hidden aria-label="Install web app">
+        <span class="store__icon"></span>
+        <span class="store__text"><small>Install the</small><strong>Web App</strong></span>
+      </button>
+    </div>
+    <p class="hero__note muted">Free to start. No credit card required.</p>
+  </div>
+  <div class="hero__device" aria-hidden="true">
+    <div class="device"><div class="device__screen"></div></div>
+  </div>
+</section>
+
+<!-- LOGOS / SOCIAL PROOF -->
+<section class="proof">
+  <div class="wrap">
+    <p class="muted center">Replace with press logos or a line of honest social proof you can back up.</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section">
+  <div class="wrap">
+    <h2 class="kicker center">Everything you need, nothing you don't</h2>
+    <div class="features">
+      <article class="feature">
+        <div class="feature__icon">✦</div>
+        <h3>Feature one</h3>
+        <p>Say what it does for the user in one plain sentence. Benefit first, mechanism second.</p>
+      </article>
+      <article class="feature">
+        <div class="feature__icon">◆</div>
+        <h3>Feature two</h3>
+        <p>Keep claims honest and specific. Specific beats hype every time.</p>
+      </article>
+      <article class="feature">
+        <div class="feature__icon">●</div>
+        <h3>Feature three</h3>
+        <p>Show the outcome. What can they do after one minute that they couldn't before?</p>
+      </article>
+      <article class="feature">
+        <div class="feature__icon">▲</div>
+        <h3>Feature four</h3>
+        <p>One more. Four to six features is plenty on a landing page.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section section--tint">
+  <div class="wrap">
+    <h2 class="kicker center">Simple pricing</h2>
+    <div class="plans">
+      <article class="plan">
+        <h3>Free</h3>
+        <p class="price">$0<span>/forever</span></p>
+        <ul>
+          <li>Core features</li>
+          <li>Up to [limit]</li>
+          <li>Community support</li>
+        </ul>
+        <a class="btn btn--line" href="#get">Start free</a>
+      </article>
+      <article class="plan plan--featured">
+        <span class="plan__badge">Most popular</span>
+        <h3>Pro</h3>
+        <p class="price">$<span>/month</span></p>
+        <ul>
+          <li>Everything in Free</li>
+          <li>Unlimited [thing]</li>
+          <li>Priority support</li>
+        </ul>
+        <a class="btn btn--brand" href="#get">Go Pro</a>
+      </article>
+      <article class="plan">
+        <h3>Team</h3>
+        <p class="price">$<span>/month</span></p>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Seats &amp; sharing</li>
+          <li>Admin controls</li>
+        </ul>
+        <a class="btn btn--line" href="#get">Contact us</a>
+      </article>
+    </div>
+    <p class="center muted fineprint">Prices are placeholders. State what's really included and cancel terms clearly.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="wrap narrow">
+    <h2 class="kicker center">Frequently asked</h2>
+    <div class="faq">
+      <details class="faq__item">
+        <summary>Is there a free version?</summary>
+        <p>Yes — answer honestly. Explain what Free includes and where Pro helps.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Which devices are supported?</summary>
+        <p>iOS, Android, and any modern browser (you can install this site as an app).</p>
+      </details>
+      <details class="faq__item">
+        <summary>How is my data handled?</summary>
+        <p>Summarize in a sentence, then link to the <a href="privacy.html">Privacy Policy</a>.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Can I cancel anytime?</summary>
+        <p>State the real policy. Clear beats clever.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section cta">
+  <div class="wrap center">
+    <h2 class="kicker">Ready when you are</h2>
+    <a class="btn btn--brand btn--lg" href="#get">Get {{TITLE_HTML}}</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <p>© {{YEAR}} {{TITLE_HTML}}</p>
+    <nav class="footer__links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:hello@example.com">Contact</a>
+    </nav>
+  </div>
+  <p class="wrap muted fineprint">Built with web-kit · placeholder content — replace before you ship.</p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

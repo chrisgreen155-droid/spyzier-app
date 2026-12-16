@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{TITLE_HTML}}</title>
+<meta name="description" content="{{TAGLINE_HTML}}" />
+<meta property="og:title" content="{{TITLE_HTML}}" />
+<meta property="og:description" content="{{TAGLINE_HTML}}" />
+<meta property="og:type" content="video.movie" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top">{{TITLE_HTML}}</a>
+  <nav>
+    <a href="#trailer">Trailer</a>
+    <a href="#story">Story</a>
+    <a href="#cast">Cast &amp; Crew</a>
+    <a href="#screenings">Screenings</a>
+    <a href="#press">Press</a>
+  </nav>
+  <a class="btn btn--ghost" href="#screenings">Get Tickets</a>
+</header>
+
+<!-- HERO -->
+<section id="top" class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <p class="eyebrow">A Feature Film</p>
+    <h1 class="hero__title">{{TITLE_HTML}}</h1>
+    <p class="hero__tagline">{{TAGLINE_HTML}}</p>
+    <div class="hero__actions">
+      <a class="btn btn--gold" href="#trailer">▶ Watch the Trailer</a>
+      <a class="btn btn--ghost" href="#screenings">Find a Screening</a>
+    </div>
+    <p class="hero__meta">In select theaters · {{YEAR}}</p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">scroll</div>
+</section>
+
+<!-- TRAILER -->
+<section id="trailer" class="section section--dark">
+  <div class="wrap">
+    <h2 class="kicker">Official Trailer</h2>
+    <div class="player" id="player" role="button" tabindex="0" aria-label="Play trailer">
+      <!-- Drop an <iframe> (YouTube/Vimeo) or a <video> tag inside .player__frame -->
+      <div class="player__frame">
+        <div class="player__placeholder">
+          <span class="play">▶</span>
+          <p>Paste your trailer embed here</p>
+          <code>index.html → #player .player__frame</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="section">
+  <div class="wrap grid-2">
+    <div>
+      <h2 class="kicker">The Story</h2>
+      <p class="lead">Replace this with your logline — one or two sentences that make a stranger need to see it.</p>
+      <p>Then a short synopsis. Keep it tight and honest: what the film is about, who it's for, and the feeling it leaves you with. Avoid spoilers. Let the images in the trailer do the rest.</p>
+      <blockquote class="pull">"A quote from an early review or a line from the film."</blockquote>
+    </div>
+    <div class="facts">
+      <h3>At a glance</h3>
+      <dl>
+        <dt>Runtime</dt><dd>— min</dd>
+        <dt>Genre</dt><dd>Drama</dd>
+        <dt>Rating</dt><dd>TBD</dd>
+        <dt>Language</dt><dd>English</dd>
+        <dt>Release</dt><dd>{{YEAR}}</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- CAST & CREW -->
+<section id="cast" class="section section--dark">
+  <div class="wrap">
+    <h2 class="kicker">Cast &amp; Crew</h2>
+    <div class="people">
+      <figure class="person"><div class="person__photo"></div><figcaption><strong>Lead Actor</strong><span>as Character</span></figcaption></figure>
+      <figure class="person"><div class="person__photo"></div><figcaption><strong>Supporting</strong><span>as Character</span></figcaption></figure>
+      <figure class="person"><div class="person__photo"></div><figcaption><strong>Supporting</strong><span>as Character</span></figcaption></figure>
+      <figure class="person"><div class="person__photo"></div><figcaption><strong>Supporting</strong><span>as Character</span></figcaption></figure>
+    </div>
+    <div class="crew">
+      <p><span>Directed by</span> Director Name</p>
+      <p><span>Written by</span> Writer Name</p>
+      <p><span>Produced by</span> Producer Name</p>
+      <p><span>Cinematography</span> DP Name</p>
+      <p><span>Music by</span> Composer Name</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENINGS & TICKETS -->
+<section id="screenings" class="section">
+  <div class="wrap">
+    <h2 class="kicker">Screenings &amp; Tickets</h2>
+    <ul class="screenings">
+      <li class="screening">
+        <div class="screening__date"><span class="mon">MON</span><span class="day">00</span></div>
+        <div class="screening__info"><strong>Venue / City</strong><span>7:30 PM · Q&amp;A with the director</span></div>
+        <a class="btn btn--gold" href="#" rel="noopener">Tickets</a>
+      </li>
+      <li class="screening">
+        <div class="screening__date"><span class="mon">MON</span><span class="day">00</span></div>
+        <div class="screening__info"><strong>Venue / City</strong><span>8:00 PM</span></div>
+        <a class="btn btn--gold" href="#" rel="noopener">Tickets</a>
+      </li>
+    </ul>
+    <p class="muted">Want to bring it to your city? <a href="#press">Host a screening →</a></p>
+  </div>
+</section>
+
+<!-- PRESS KIT -->
+<section id="press" class="section section--dark">
+  <div class="wrap grid-2">
+    <div>
+      <h2 class="kicker">Press Kit</h2>
+      <p>Everything press and programmers need in one place. Swap these links for your hosted files.</p>
+      <div class="downloads">
+        <a class="dl" href="#">Poster (print &amp; web)</a>
+        <a class="dl" href="#">Stills &amp; production photos</a>
+        <a class="dl" href="#">One-sheet / synopsis (PDF)</a>
+        <a class="dl" href="#">Full press notes (PDF)</a>
+      </div>
+    </div>
+    <div class="facts">
+      <h3>Press contact</h3>
+      <p>Name<br /><a href="mailto:press@example.com">press@example.com</a><br />+1 (000) 000-0000</p>
+      <h3>Follow</h3>
+      <p class="social"><a href="#">Instagram</a> · <a href="#">TikTok</a> · <a href="#">YouTube</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© {{YEAR}} {{TITLE_HTML}}. All rights reserved.</p>
+  <p class="muted">Built with web-kit · placeholder content — replace before you ship.</p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

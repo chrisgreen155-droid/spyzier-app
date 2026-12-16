@@ -1,0 +1,189 @@
+#!/usr/bin/env node
+/**
+ * web-kit / new-site
+ * Scaffolds a ready-to-ship static site from a template.
+ *
+ *   new-site movie        "Film Title"     # dark cinematic: trailer, cast & crew, screenings & tickets, press kit
+ *   new-site documentary  "Doc Title"      # watch, chapters/episodes, resources, donate / host a screening, email signup
+ *   new-site app-landing  "App Name"       # store buttons, features, pricing, FAQ, installable PWA, privacy & terms
+ *
+ * Options:
+ *   --out <dir>       output directory (default: ./sites/<slug>)
+ *   --tagline "..."   one-line tagline used in hero + meta
+ *   --force           overwrite the output directory if it already exists
+ *   --list            list available templates and exit
+ *   -h, --help        show help
+ *
+ * No dependencies. Node 16+. Produces plain HTML/CSS/JS you can host anywhere.
+ */
+
+const fs = require("fs");
+const path = require("path");
+
+const TEMPLATES = ["movie", "documentary", "app-landing"];
+const TEMPLATES_DIR = path.join(__dirname, "templates");
+
+// ---------- tiny arg parser ----------
+function parseArgs(argv) {
+  const out = { _: [], flags: {} };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "-h" || a === "--help") out.flags.help = true;
+    else if (a === "--list") out.flags.list = true;
+    else if (a === "--force") out.flags.force = true;
+    else if (a === "--out") out.flags.out = argv[++i];
+    else if (a === "--tagline") out.flags.tagline = argv[++i];
+    else if (a.startsWith("--")) { /* ignore unknown flag */ }
+    else out._.push(a);
+  }
+  return out;
+}
+
+function slugify(s) {
+  return String(s)
+    .toLowerCase()
+    .trim()
+    .replace(/['"]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60) || "site";
+}
+
+function esc(s) {
+  // for safe injection into HTML text / attributes
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function walk(dir) {
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  let files = [];
+  for (const e of entries) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) files = files.concat(walk(full));
+    else files.push(full);
+  }
+  return files;
+}
+
+function help() {
+  console.log(`
+web-kit / new-site — scaffold a ready-to-ship static site
+
+USAGE
+  new-site <type> "Title" [options]
+
+TYPES
+  movie         Dark cinematic film site: trailer, synopsis, cast & crew,
+                screenings & tickets, press kit.
+  documentary   Watch page, chapters/episodes, resources, donate /
+                host a screening, email signup.
+  app-landing   App marketing page: store buttons, features, pricing, FAQ,
+                installable PWA, privacy & terms pages.
+
+OPTIONS
+  --out <dir>       Output directory (default: ./sites/<slug>)
+  --tagline "..."   One-line tagline (hero + social meta)
+  --force           Overwrite the output directory if it exists
+  --list            List templates and exit
+  -h, --help        Show this help
+
+EXAMPLES
+  new-site movie       "The Power of a Lost Woman"
+  new-site documentary "Road to Redemption" --tagline "One year. One comeback."
+  new-site app-landing "Nothing to Something" --out ./public
+`);
+}
+
+function main() {
+  const args = parseArgs(process.argv.slice(2));
+
+  if (args.flags.list) { console.log("Templates:\n  " + TEMPLATES.join("\n  ")); process.exit(0); }
+  if (args.flags.help || args._.length === 0) { help(); process.exit(args._.length === 0 ? 1 : 0); }
+
+  const type = args._[0];
+  const title = args._.slice(1).join(" ").trim();
+
+  if (!TEMPLATES.includes(type)) {
+    console.error(`✖ Unknown type "${type}". Choose one of: ${TEMPLATES.join(", ")}`);
+    process.exit(1);
+  }
+  if (!title) {
+    console.error(`✖ Missing title. Example: new-site ${type} "My Title"`);
+    process.exit(1);
+  }
+
+  const srcDir = path.join(TEMPLATES_DIR, type);
+  if (!fs.existsSync(srcDir)) {
+    console.error(`✖ Template folder not found: ${srcDir}`);
+    process.exit(1);
+  }
+
+  const slug = slugify(title);
+  const outDir = path.resolve(args.flags.out || path.join(process.cwd(), "sites", slug));
+
+  if (fs.existsSync(outDir) && !args.flags.force) {
+    console.error(`✖ ${outDir} already exists. Re-run with --force to overwrite.`);
+    process.exit(1);
+  }
+
+  const tagline =
+    args.flags.tagline ||
+    (type === "movie" ? "Coming soon." :
+     type === "documentary" ? "A true story, told in full." :
+     "Start with nothing. Build something.");
+
+  const year = new Date().getFullYear();
+
+  const tokens = {
+    TITLE: title,
+    TITLE_HTML: esc(title),
+    TAGLINE: tagline,
+    TAGLINE_HTML: esc(tagline),
+    SLUG: slug,
+    YEAR: String(year),
+  };
+
+  // copy + substitute
+  fs.mkdirSync(outDir, { recursive: true });
+  const files = walk(srcDir);
+  const textExt = new Set([".html", ".css", ".js", ".json", ".webmanifest", ".txt", ".md", ".svg", ".xml"]);
+
+  for (const srcFile of files) {
+    const rel = path.relative(srcDir, srcFile);
+    const destFile = path.join(outDir, rel);
+    fs.mkdirSync(path.dirname(destFile), { recursive: true });
+
+    if (textExt.has(path.extname(srcFile).toLowerCase())) {
+      let content = fs.readFileSync(srcFile, "utf8");
+      content = content.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in tokens ? tokens[k] : m));
+      fs.writeFileSync(destFile, content);
+    } else {
+      fs.copyFileSync(srcFile, destFile);
+    }
+  }
+
+  const relOut = path.relative(process.cwd(), outDir) || outDir;
+  console.log(`
+✔ Created ${type} site: "${title}"
+  → ${relOut}
+
+Preview it locally:
+  cd "${relOut}"
+  python3 -m http.server 8080      # then open http://localhost:8080
+
+Edit the content:
+  index.html        — copy, sections, links
+  assets/style.css  — colours, type, spacing
+  assets/app.js     — interactions${type === "app-landing" ? `
+  privacy.html, terms.html — fill in before you ship
+  manifest.webmanifest, sw.js — installable PWA (swap icons in assets/)` : ""}
+
+Everything is plain HTML/CSS/JS — host it on anything (Vercel, Netlify, GitHub Pages, S3).
+`);
+}
+
+main();
